@@ -30,6 +30,6 @@ module.exports = {
     JINU_REPO: process.env.JINU_REPO || "https://github.com/GladdyKing/JINU-II",
 
     // ── Branding ──────────────────────────────────────────────────
-    HOST_LINK: process.env.HOST_LINK || "https://official.gurutechlab.co.ke",
+    HOST_LINK: process.env.HOST_LINK || "",
     MSG_FOOTER: process.env.MSG_FOOTER || "> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀᴍᴏɴ-xᴍᴅ & ᴊɪɴᴜ-ɪɪ*",
 };
