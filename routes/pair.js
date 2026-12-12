@@ -39,16 +39,15 @@ const BOTS = {
         name: 'AMON-XMD',
         prefix: AMON_SESSION_PREFIX,
         repo: AMON_REPO,
-        gzip: true,   // AMON → gzip-compressed
+        gzip: false,   // AMON-XMD → RAW base64 (eyJub...)
     },
     jinu: {
         name: 'JINU-II',
         prefix: JINU_SESSION_PREFIX,
         repo: JINU_REPO,
-        gzip: false,  // JINU → raw base64
+        gzip: true,    // JINU-II → GZIP compressed (H4sIA...)
     },
 };
-
 // Cleanup stale session dirs older than 10 minutes on startup
 try {
     if (fs.existsSync(sessionDir)) {
