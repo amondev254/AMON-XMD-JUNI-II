@@ -38,13 +38,13 @@ const BOTS = {
         name: 'AMON-XMD',
         prefix: AMON_SESSION_PREFIX,
         repo: AMON_REPO,
-        gzip: true,   // AMON uses gzip-compressed session
+        gzip: false,   // AMON-XMD → RAW base64
     },
     jinu: {
         name: 'JINU-II',
         prefix: JINU_SESSION_PREFIX,
         repo: JINU_REPO,
-        gzip: false,  // JINU uses raw base64 session
+        gzip: true,    // JINU-II → GZIP compressed
     },
 };
 
