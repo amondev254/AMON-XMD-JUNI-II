@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>AMON-XMD & JINU-II | WhatsApp Session Studio</title>
+  <meta name="description" content="Generate your WhatsApp session with pair code or QR code for AMON-XMD and JINU-II bots.">
+  <meta name="theme-color" content="#00a884">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg-primary:   #111b21;
+      --bg-secondary: #1f2c34;
+      --bg-panel:     #2a3942;
+      --green:        #00a884;
+      --green-light:  #25d366;
+      --green-dark:   #008069;
+      --text-primary: #e9edef;
+      --text-secondary: #8696a0;
+      --border:       rgba(134,150,160,0.15);
+      --border-green: rgba(0,168,132,0.35);
+      --teal:         #02b0a0;
+      --orange:       #f97316;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-panel) var(--bg-secondary);
+    }
+    body::-webkit-scrollbar { width: 5px; }
+    body::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    body::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300a884' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    .blob { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+    @keyframes floaty { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-25px) scale(1.06);} }
+
+    .nav-bar { background: rgba(17,27,33,0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .nav-link { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.18s; position: relative; padding-bottom: 2px; }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--green); border-radius:2px; transition:width 0.22s; }
+    .nav-link:hover { color: var(--green-light); }
+    .nav-link:hover::after { width: 100%; }
+
+    .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: background 0.18s, color 0.18s, transform 0.18s; border: 1px solid transparent; }
+    .sidebar-link:hover { background: rgba(0,168,132,0.1); border-color: var(--border-green); color: var(--green-light); transform: translateX(4px); }
+    .sidebar-link i { width: 18px; text-align: center; }
+    #sidebar { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+    #sidebarOverlay { transition: opacity 0.3s ease; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; font-family: 'Inter', sans-serif; text-decoration: none; cursor: pointer; border: none; transition: transform 0.18s, box-shadow 0.18s, filter 0.18s; }
+    .btn:active { transform: scale(0.97) !important; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 20px rgba(0,168,132,0.35); }
+    .btn-green:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,168,132,0.5); filter: brightness(1.05); }
+    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 4px 20px rgba(249,115,22,0.35); }
+    .btn-orange:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(249,115,22,0.5); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-secondary); }
+    .btn-outline:hover { transform: translateY(-3px); border-color: var(--green); color: var(--green-light); background: rgba(0,168,132,0.06); }
+    .btn-dark { background: var(--bg-panel); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-dark:hover { transform: translateY(-3px); border-color: var(--green); color: var(--green-light); }
+
+    .icon-anim { display: inline-flex; align-items: center; justify-content: center; transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn:hover .icon-anim { transform: scale(1.2) rotate(-8deg); }
+
+    .wa-card {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 16px; transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+      position: relative; overflow: hidden;
+    }
+    .wa-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green), var(--teal)); opacity: 0; transition: opacity 0.28s; }
+    .wa-card:hover { transform: translateY(-6px); border-color: var(--border-green); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .wa-card:hover::before { opacity: 1; }
+    .card-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(0,168,132,0.12); border: 1px solid var(--border-green); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .wa-card:hover .card-icon { transform: scale(1.12) rotate(-6deg); }
+    .card-icon i { color: var(--green); font-size: 1.1rem; }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,168,132,0.1); border: 1px solid var(--border-green); border-radius: 999px; padding: 6px 16px; font-size: 0.72rem; font-weight: 600; color: var(--green-light); letter-spacing: 0.06em; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); animation: pulse 1.5s infinite; }
+
+    .step-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--bg-secondary); border: 1px solid var(--border); transition: border-color 0.2s, background 0.2s; }
+    .step-item:hover { border-color: var(--border-green); background: rgba(0,168,132,0.05); }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; box-shadow: 0 0 12px rgba(0,168,132,0.4); }
+
+    .social-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 0.9rem; text-decoration: none; transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s; }
+    .social-icon:hover { background: rgba(0,168,132,0.15); color: var(--green-light); border-color: var(--border-green); transform: translateY(-3px); }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+    [data-anim] { will-change: transform, opacity; transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1); }
+    [data-anim="fade-up"] { opacity: 0; transform: translateY(30px); }
+    [data-anim="zoom-in"] { opacity: 0; transform: scale(0.88); }
+    [data-anim].in-view { opacity: 1; transform: none; }
+    [data-delay="1"] { transition-delay: 0.08s; }
+    [data-delay="2"] { transition-delay: 0.16s; }
+    [data-delay="3"] { transition-delay: 0.24s; }
+  </style>
+</head>
+<body>
+  <div class="blob" style="width:500px;height:500px;top:-150px;left:-150px;background:rgba(0,168,132,0.12);animation:floaty 18s ease-in-out infinite;"></div>
+  <div class="blob" style="width:400px;height:400px;bottom:0;right:-100px;background:rgba(0,128,105,0.1);animation:floaty 22s ease-in-out 6s infinite;"></div>
+
+  <!-- Nav -->
+  <nav class="nav-bar sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 h-15 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 no-underline group">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--green-dark),var(--green));">
+            <i class="fas fa-robot" style="color:#fff;font-size:0.85rem;"></i>
+          </div>
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center -ml-2" style="background:linear-gradient(135deg,var(--orange),#ef4444);border:2px solid var(--bg-primary);">
+            <i class="fas fa-paw" style="color:#fff;font-size:0.85rem;"></i>
+          </div>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD & JINU-II</span>
+          <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green)">SESSION STUDIO</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="https://github.com/GladdyKing/AMON-XMD" target="_blank" class="nav-link"><i class="fab fa-github text-xs"></i> AMON-XMD</a>
+        <a href="https://github.com/GladdyKing/JINU-II" target="_blank" class="nav-link"><i class="fab fa-github text-xs"></i> JINU-II</a>
+        <a href="/pair" class="nav-link"><i class="fas fa-link text-xs"></i> Pair Code</a>
+        <a href="/qr" class="nav-link"><i class="fas fa-qrcode text-xs"></i> QR Code</a>
+        <a href="https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z" target="_blank" rel="noopener" class="nav-link"><i class="fab fa-whatsapp text-xs"></i> Channel</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/pair" class="hidden md:inline-flex btn btn-green py-2.5 px-5 text-xs">
+          <span class="icon-anim"><i class="fas fa-link"></i></span> Get Session
+        </a>
+        <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
+          <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar overlay -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 flex flex-col pt-5 pb-8 transform -translate-x-full" style="background:var(--bg-secondary);border-right:1px solid var(--border);">
+    <div class="flex items-center justify-between px-5 mb-6">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD & JINU-II</span>
+      </div>
+      <button id="closeBtn" class="w-8 h-8 flex items-center justify-center rounded-lg" style="background:var(--bg-panel);color:var(--text-secondary);">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+    <div class="px-3 flex-1 space-y-1">
+      <a href="/" class="sidebar-link" style="background:rgba(0,168,132,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-house"></i> Home</a>
+      <a href="/pair" class="sidebar-link"><i class="fas fa-link"></i> Pair Code</a>
+      <a href="/qr" class="sidebar-link"><i class="fas fa-qrcode"></i> QR Code</a>
+      <a href="https://github.com/GladdyKing/AMON-XMD" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> AMON-XMD Repo</a>
+      <a href="https://github.com/GladdyKing/JINU-II" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> JINU-II Repo</a>
+      <a href="https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z" target="_blank" rel="noopener" class="sidebar-link"><i class="fab fa-whatsapp"></i> Channel 1</a>
+      <a href="https://whatsapp.com/channel/0029VbCWYqLL2ATzi4QP901q" target="_blank" rel="noopener" class="sidebar-link"><i class="fab fa-whatsapp"></i> Channel 2</a>
+      <a href="https://chat.whatsapp.com/G9iOcNV0Y4pIk8W14NOUm4?s=cl&p=a&iam=2" target="_blank" class="sidebar-link"><i class="fas fa-users"></i> WA Group</a>
+    </div>
+    <div class="px-5 pt-4" style="border-top:1px solid var(--border);">
+      <p style="color:var(--text-secondary);font-size:0.75rem;">⚡ Powered by Gladdy King</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="relative z-10">
+    <!-- Hero -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-20 pb-16">
+      <div class="max-w-3xl mx-auto w-full">
+
+        <div class="flex justify-center mb-7" data-anim="zoom-in">
+          <span class="status-badge"><span class="dot-pulse"></span> SESSION SERVER ONLINE</span>
+        </div>
+
+        <div class="flex justify-center mb-8" data-anim="zoom-in" data-delay="1">
+          <div class="relative inline-flex items-end gap-3">
+            <div class="w-24 h-24 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--green-dark),var(--green));box-shadow:0 8px 32px rgba(0,168,132,0.35);">
+              <i class="fas fa-robot" style="color:#fff;font-size:2rem;"></i>
+            </div>
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-2" style="background:var(--orange);box-shadow:0 0 30px rgba(249,115,22,0.4);z-index:2;">
+              <i class="fab fa-whatsapp" style="color:#fff;font-size:1.5rem;"></i>
+            </div>
+            <div class="w-24 h-24 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--orange),#ef4444);box-shadow:0 8px 32px rgba(249,115,22,0.35);">
+              <i class="fas fa-paw" style="color:#fff;font-size:2rem;"></i>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 leading-tight" data-anim="fade-up" data-delay="2">
+          <span style="background:linear-gradient(135deg,var(--green),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AMON-XMD</span>
+          <span style="color:var(--text-secondary);font-weight:400;"> & </span>
+          <span style="background:linear-gradient(135deg,var(--orange),#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">JINU-II</span>
+        </h1>
+
+        <p class="text-lg mb-3 max-w-xl mx-auto" style="color:var(--text-secondary);" data-anim="fade-up" data-delay="2">
+          Generate your WhatsApp session in seconds — pair code or QR code, your choice.
+        </p>
+        <p class="text-sm mb-8 max-w-lg mx-auto" style="color:var(--text-secondary);opacity:0.7;" data-anim="fade-up" data-delay="3">
+          Two powerful bots. One studio. Pick AMON-XMD or JINU-II and get connected instantly.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-14" data-anim="fade-up" data-delay="3">
+          <a href="/pair" class="btn btn-green py-3.5 px-8">
+            <span class="icon-anim"><i class="fas fa-link"></i></span> Get Pair Code
+          </a>
+          <a href="/qr" class="btn btn-orange py-3.5 px-8">
+            <span class="icon-anim"><i class="fas fa-qrcode"></i></span> Scan QR Code
+          </a>
+        </div>
+
+        <!-- Bot cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-14" data-anim="fade-up" data-delay="3">
+          <div class="wa-card p-6 text-left">
+            <div class="card-icon" style="background:rgba(0,168,132,0.12);border-color:var(--border-green);">
+              <i class="fas fa-robot" style="color:var(--green);"></i>
+            </div>
+            <h3 class="text-lg font-bold mb-1">AMON-XMD</h3>
+            <p class="text-xs mb-2" style="color:var(--text-secondary);">Prefix: <code style="color:var(--green-light);">AMON-XMD~</code></p>
+            <p class="text-xs mb-4" style="color:var(--text-secondary);">Gzip-compressed session format. Optimized for speed.</p>
+            <a href="/pair?bot=amon" class="btn btn-green py-2 px-5 text-xs w-full">Get AMON Session</a>
+          </div>
+          <div class="wa-card p-6 text-left">
+            <div class="card-icon" style="background:rgba(249,115,22,0.12);border-color:rgba(249,115,22,0.35);">
+              <i class="fas fa-paw" style="color:var(--orange);"></i>
+            </div>
+            <h3 class="text-lg font-bold mb-1">JINU-II</h3>
+            <p class="text-xs mb-2" style="color:var(--text-secondary);">Prefix: <code style="color:#f97316;">JINU-II~</code></p>
+            <p class="text-xs mb-4" style="color:var(--text-secondary);">Raw base64 session format. Full compatibility.</p>
+            <a href="/pair?bot=jinu" class="btn btn-orange py-2 px-5 text-xs w-full">Get JINU Session</a>
+          </div>
+        </div>
+
+        <!-- Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left" data-anim="fade-up" data-delay="3">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><p class="text-sm font-semibold mb-1">Pick your bot</p><p class="text-xs" style="color:var(--text-secondary);">Choose AMON-XMD or JINU-II</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><p class="text-sm font-semibold mb-1">Link WhatsApp</p><p class="text-xs" style="color:var(--text-secondary);">Pair code or QR code</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><p class="text-sm font-semibold mb-1">Get session</p><p class="text-xs" style="color:var(--text-secondary);">Auto-joins channels & group</p></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <footer class="py-10 px-5" style="background:var(--bg-secondary);">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold" style="color:var(--text-primary);">AMON-XMD & JINU-II SESSION STUDIO</span>
+        </div>
+        <p class="text-xs text-center" style="color:var(--text-secondary);">&copy; <span id="yr"></span> AMON-XMD & JINU-II — <a href="https://github.com/GladdyKing" target="_blank" style="color:var(--green);text-decoration:none;">Gladdy King</a></p>
+        <div class="flex gap-2">
+          <a href="https://github.com/GladdyKing/AMON-XMD" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+          <a href="https://github.com/GladdyKing/JINU-II" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+          <a href="https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z" target="_blank" rel="noopener" class="social-icon" title="Channel 1"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://whatsapp.com/channel/0029VbCWYqLL2ATzi4QP901q" target="_blank" rel="noopener" class="social-icon" title="Channel 2"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://chat.whatsapp.com/G9iOcNV0Y4pIk8W14NOUm4?s=cl&p=a&iam=2" target="_blank" class="social-icon" title="Group"><i class="fas fa-users"></i></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const menuIcon = document.getElementById('menuIcon');
+    function openSidebar() { sidebar.style.transform='translateX(0)'; overlay.style.opacity='1'; overlay.style.pointerEvents='auto'; menuIcon.className='fas fa-times'; document.body.style.overflow='hidden'; }
+    function closeSidebar() { sidebar.style.transform='translateX(-100%)'; overlay.style.opacity='0'; overlay.style.pointerEvents='none'; menuIcon.className='fas fa-bars'; document.body.style.overflow=''; }
+    menuBtn.addEventListener('click', () => { sidebar.style.transform==='translateX(0)' ? closeSidebar() : openSidebar(); });
+    closeBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    const obs = new IntersectionObserver(entries => { entries.forEach(e => e.isIntersecting ? e.target.classList.add('in-view') : e.target.classList.remove('in-view')); }, { threshold: 0.1 });
+    document.querySelectorAll('[data-anim]').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
