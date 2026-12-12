@@ -31,7 +31,7 @@ async function sendConnectedMessage(sock, ownerJid, opts = {}) {
     const {
         repo = 'https://github.com/Amon/AMON-XMD',
         channel = 'https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z',
-        host = 'https://official.gurutechlab.co.ke',
+        host = '',
         footer = '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴀᴍᴏɴ-xᴍᴅ & ᴊɪɴᴜ-ɪɪ*',
         groupInvite = 'https://chat.whatsapp.com/G9iOcNV0Y4pIk8W14NOUm4?s=cl&p=a&iam=2',
         botName = 'AMON-XMD',
